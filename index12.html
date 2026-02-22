@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติโรงเรียนบ้านหนองผักหนอก</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🔹 BODY (แก้ให้ใช้ Flex) */
+    body {
+      margin: 0;
+      font-family: 'Kanit', sans-serif;
+      background: #fdfdfd;
+      color: #333;
+      line-height: 1.8;
+
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+/* 🔹 กล่องแผนภูมิ */
+/* ===== กล่องกราฟหลัก ===== */
+.chart-container{
+  margin:60px auto;
+  max-width:1100px;
+  background:#ffffff;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 35px rgba(0,0,0,0.08);
+  text-align:center;
+}
+
+/* หัวข้อใหญ่ */
+.chart-container h2{
+  font-size:32px;
+  margin-bottom:10px;
+  color:#111;
+}
+
+.chart-container h3{
+  font-size:18px;
+  color:#666;
+  margin-bottom:30px;
+}
+
+/* ===== Bar Chart ===== */
+.bar-chart{
+  margin-top:30px;
+}
+
+.bar{
+  margin-bottom:25px;
+}
+
+.bar span{
+  display:inline-block;
+  width:60px;
+  font-weight:700;
+  font-size:16px;
+}
+
+.bar-fill{
+  display:inline-block;
+  min-width:80px;
+  height:34px;
+  line-height:34px;
+  color:#fff;
+  font-weight:600;
+  padding:0 15px;
+  border-radius:30px;
+  margin:5px 5px;
+  transition:0.3s;
+}
+
+.bar-fill:hover{
+  transform:scale(1.05);
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* ===== คำอธิบาย ===== */
+.legend{
+  margin-top:25px;
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  font-size:15px;
+}
+
+.legend .male{
+  color:#3a86ff;
+}
+
+.legend .female{
+  color:#ff006e;
+}
+
+
+    /* 🔹 Navbar */
+    nav {
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(90deg, #000, #222);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+      padding: 10px 0;
+      margin: 0;
+    }
+
+    .menu > li {
+      position: relative;
+    }
+
+    .menu > li > a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 10px 0;
+      display: block;
+    }
+
+    .menu > li > a:hover {
+      color: gold;
+    }
+
+    .submenu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #000;
+      border-radius: 8px;
+      min-width: 180px;
+    }
+
+    .submenu a {
+      display: block;
+      padding: 10px 20px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .submenu a:hover {
+      background: gold;
+      color: #000;
+    }
+
+    .menu li:hover .submenu {
+      display: block;
+    }
+
+    /* 🔹 Container (สำคัญ: flex:1) */
+    .container {
+      max-width: 1000px;
+      margin: 100px auto 50px;
+      padding: 30px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+      text-align: center;
+
+      flex: 1; /* ⭐ ดัน footer ลงล่าง */
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-bottom: 25px;
+    }
+    .logo{ /* กล่องโลโก้ */
+  position:absolute; /* กำหนดตำแหน่งอิสระ */
+  left:30px; /* เว้นจากด้านซ้าย */
+  display:flex; /* จัดเรียงแนวนอน */
+  align-items:center; /* จัดกึ่งกลางแนวตั้ง */
+  gap:10px; /* ระยะห่างระหว่างรูปกับข้อความ */
+  color:gold; /* สีตัวอักษร */
+  font-weight:600; /* ตัวอักษรหนา */
+}
+
+/* รูปโลโก้ */
+.logo img{ /* รูปโลโก้ */
+  width:48px; /* ความกว้าง */
+  height:48px; /* ความสูง */
+  border-radius:50%; /* ทำให้รูปเป็นวงกลม */
+  border:2px solid gold; /* เส้นขอบสีทอง */
+  background:#fff; /* พื้นหลังสีขาว */
+}
+
+    .content {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .content img {
+      width: 380px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .content p {
+      flex: 1;
+      font-size: 17px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 12px 25px;
+      background: linear-gradient(90deg, gold, #ff66aa);
+      color: #000;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    /* 🔹 Footer (เต็มขอบ + ล่างสุด) */
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 20px 10px;
+      background: #111;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    footer span {
+      color: gold;
+    }
+
+    /* 🔹 Responsive */
+    @media (max-width: 900px) {
+      .content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .content img {
+        width: 100%;
+      }
+
+      .content p {
+        text-align: justify;
+      }
+    }
+    @media (max-width: 900px) {
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu {
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .menu > li {
+    width: 100%;
+  }
+
+  .submenu {
+    position: static;
+    width: 100%;
+  }
+
+  .submenu a {
+    padding: 12px;
+  }
+
+  .logo {
+    position: static;
+    margin: 10px 0;
+  }
+}
+.bar-fill{
+  display:inline-block;
+  height:28px;
+  line-height:28px;
+  color:#000;
+  font-weight:600;
+  padding-left:10px;
+  border-radius:6px;
+  animation: grow 1s ease forwards;
+}
+
+@keyframes grow{
+  from{ width:0; }
+}
+/* ===== HAMBURGER ===== */
+.hamburger{
+  display:none;
+  position:absolute;
+  right:25px;
+  top:15px;
+  font-size:28px;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* ===== MOBILE MENU ===== */
+@media (max-width:900px){
+
+  .hamburger{
+    display:block;
+  }
+
+  .menu{
+    display:none;
+    flex-direction:column;
+    width:100%;
+    background:#000;
+  }
+
+  .menu.active{
+    display:flex;
+  }
+
+}
+.back-btn {
+  display: block;          /* เปลี่ยนจาก inline-block */
+  width: fit-content;      /* กว้างเท่าข้อความ */
+  margin: 40px auto 0;     /* จัดกึ่งกลาง */
+  padding: 12px 25px;
+  background: linear-gradient(90deg, gold, #ff66aa);
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  text-align: center;
+}
+/* ============================= */
+/* 📱 MOBILE FIX เต็มรูปแบบ */
+/* ============================= */
+@media (max-width:768px){
+
+  /* กล่องกราฟ */
+  .chart-container{
+    margin:20px 10px;
+    padding:20px;
+  }
+
+  .chart-container h2{
+    font-size:22px;
+  }
+
+  .chart-container h3{
+    font-size:14px;
+  }
+
+  /* canvas กราฟ */
+  canvas{
+    max-height:300px !important;
+  }
+
+  /* จัด bar เป็นแนวตั้ง */
+  .bar{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:8px;
+  }
+
+  .bar span{
+    width:auto;
+    font-size:14px;
+  }
+
+  .bar-fill{
+    width:100% !important;   /* เต็มความกว้าง */
+    font-size:13px;
+    height:32px;
+    line-height:32px;
+  }
+
+  /* คำอธิบายสี */
+  .legend{
+    flex-direction:column;
+    gap:10px;
+    font-size:13px;
+  }
+
+  /* โลโก้ */
+  .logo{
+    font-size:14px;
+  }
+
+  .logo img{
+    width:38px;
+    height:38px;
+  }
+
+}
+
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+
+<!-- 🔹 Navbar -->
+<nav> <!-- แถบเมนู -->
+  <div class="logo"> 
+    <img src="pic/logo.png" alt="โลโก้"> 
+    โรงเรียนบ้านหนองผักหนอก 
+  </div>
+<!-- 🔹 ปุ่ม Hamburger -->
+<div class="hamburger" id="hamburger">
+  ☰
+</div>
+
+  <ul class="menu">
+    <li>
+      <a href="#">หน้าแรก ▾</a>
+      <div class="submenu">
+      <a href="index2.html">ประวัติโรงเรียน</a>
+      <a href="index3.html">วิสัยทัศน์ / สีโรงเรียน</a>
+      <a href="index4.html">ผังโรงเรียน</a>
+      <a href="index5.html">เพลงมาร์ช</a>
+      <a href="index6.html">ผังองค์กร</a>
+      </div>
+    </li>
+
+    <li>
+      <a href="#">บุคลากร ▾</a>
+      <div class="submenu">
+      <a href="index8.html">ฝ่ายบริหาร</a>
+      <a href="index9.html">ครูผู้สอน</a>
+      <a href="index10.html">รายชื่อคณะกรรมการการศึกษาขั้นพื้นฐานโรงเรียนบ้านหนองผักหนอก</a>
+      </div>
+    </li>
+
+    <li>
+      <a href="#">ข้อมูลนักเรียน ▾</a>
+      <div class="submenu">
+      <a href="index11.html">อนุบาล</a>
+      <a href="index12.html">ประถม</a>
+      <a href="index13.html">มัธยม</a>
+      </div>
+    </li>
+    
+    <li>
+      <a href="#">ผลงานความภาคภูมิใจ ▾</a>
+      <div class="submenu">
+        <a href="index14.html">ผลงานนักเรียน</a>
+        <a href="index16.html">ผลงานครู</a>
+       
+      </div>
+    </li>
+
+     <li>
+      <a href="#"> Dowload ▾</a>
+      <div class="submenu">
+        <a href="index15.html">ตารางเรียน</a>
+        <a href="index17.html">ตราโรงเรียนบ้านหนองผักหนอก</a>
+      </div>
+    </li>
+    <li><a href="index18.html">ติดต่อ</a></li>
+  </ul>
+</nav>
+
+<div class="chart-container">
+
+  <canvas id="studentChart"></canvas>
+
+
+  <h2>ข้อมูลนักเรียนระดับชั้นประถมศึกษา</h2>
+<h3>แสดงจำนวนนักเรียนแยกตามเพศ ปีการศึกษา 2568</h3>
+
+
+  <!-- 🔹 แผนภูมิแท่ง -->
+ <div class="bar-chart">
+
+  <div class="bar">
+    <span>ป.1</span>
+    <div class="bar-fill" style="width:10%; background:#3a86ff;">ชาย 10</div>
+    <div class="bar-fill" style="width:10%; background:#ff006e;">หญิง 10</div>
+  </div>
+
+  <div class="bar">
+    <span>ป.2</span>
+    <div class="bar-fill" style="width:11%; background:#3a86ff;">ชาย 11</div>
+    <div class="bar-fill" style="width:9%; background:#ff006e;">หญิง 9</div>
+  </div>
+
+  <div class="bar">
+    <span>ป.3</span>
+    <div class="bar-fill" style="width:12%; background:#3a86ff;">ชาย 12</div>
+    <div class="bar-fill" style="width:11%; background:#ff006e;">หญิง 11</div>
+  </div>
+
+  <div class="bar">
+    <span>ป.4</span>
+    <div class="bar-fill" style="width:15%; background:#3a86ff;">ชาย 15</div>
+    <div class="bar-fill" style="width:14%; background:#ff006e;">หญิง 14</div>
+  </div>
+
+  <div class="bar">
+    <span>ป.5</span>
+    <div class="bar-fill" style="width:14%; background:#3a86ff;">ชาย 14</div>
+    <div class="bar-fill" style="width:13%; background:#ff006e;">หญิง 13</div>
+  </div>
+
+  <div class="bar">
+    <span>ป.6</span>
+    <div class="bar-fill" style="width:16%; background:#3a86ff;">ชาย 16</div>
+    <div class="bar-fill" style="width:14%; background:#ff006e;">หญิง 14</div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <div class="male">■ ชาย</div>
+  <div class="female">■ หญิง</div>
+</div>
+
+<!-- 🔹 Footer -->
+<footer>
+© 2025 <span>โรงเรียนบ้านหนองผักหนอก</span> | พัฒนาโดยนักเรียน ปวส. วิทยาลัยเทคนิคมวกเหล็ก
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const ctx = document.getElementById('studentChart');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['ป.1', 'ป.2', 'ป.3', 'ป.4', 'ป.5', 'ป.6'], //เปลี่ยนชั้นปี
+      datasets: [
+        {
+          label: 'ชาย',
+          data: [10, 11, 12, 15, 14, 16],  // เปลี่ยนค่าตรงนี้ นักเรียนชาย
+          backgroundColor: '#3a86ff',
+          borderRadius: 8
+        },
+        {
+          label: 'หญิง',
+          data: [10, 9, 11, 14, 13, 14],  // เปลี่ยนค่าตรงนี้ นักเรียนหญิง
+          backgroundColor: '#ff006e',
+          borderRadius: 8
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'top'
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            stepSize: 5
+          }
+        }
+      }
+    }
+  });
+
+});
+</script>
+
+<script>
+/* ===== MOBILE + DESKTOP CLICK DROPDOWN ===== */
+
+document.querySelectorAll('.menu > li > a').forEach(link => {
+  link.addEventListener('click', function (e) {
+
+    const submenu = this.nextElementSibling;
+
+    // ถ้ามี submenu
+    if (submenu && submenu.classList.contains('submenu')) {
+      e.preventDefault();
+
+      // ปิดเมนูอื่นก่อน
+      document.querySelectorAll('.submenu').forEach(sm => {
+        if (sm !== submenu) sm.style.display = 'none';
+      });
+
+      // toggle เมนูที่กด
+      submenu.style.display =
+        submenu.style.display === 'block' ? 'none' : 'block';
+    }
+  });
+});
+
+// กดพื้นที่อื่น ปิดเมนู
+document.addEventListener('click', function(e){
+  if (!e.target.closest('.menu')) {
+    document.querySelectorAll('.submenu').forEach(sm => {
+      sm.style.display = 'none';
+    });
+  }
+});
+
+</script>
+<script>
+/* ===== HAMBURGER TOGGLE ===== */
+const hamburger = document.getElementById('hamburger');
+const menu = document.querySelector('.menu');
+
+hamburger.addEventListener('click', function(){
+  menu.classList.toggle('active');
+});
+</script>
+
+</body>
+
+
+
+
+</html>
